@@ -1,6 +1,6 @@
 {
   "name": "@duckpage/famulus-email",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Famulus module: receive emails over IMAP, hand them to an agent session in PI Web, reply by SMTP.",
   "license": "Apache-2.0",
   "repository": {
