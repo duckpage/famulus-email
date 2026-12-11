@@ -1,0 +1,38 @@
+{
+  "name": "@duckpage/famulus-email",
+  "version": "0.1.0",
+  "description": "Famulus module: receive emails over IMAP, hand them to an agent session in PI Web, reply by SMTP.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/duckpage/famulus-email.git"
+  },
+  "homepage": "https://github.com/duckpage/famulus-email",
+  "author": "DuckPage di Olimpi e Rusu S.n.c.",
+  "keywords": ["famulus", "famulus-module", "email", "imap", "smtp", "ai-agents"],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "skills", "LICENSE", "README.md"],
+  "famulus": {
+    "module": "dist/index.js",
+    "skills": "skills"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "imapflow": "^1.7.6",
+    "mailparser": "^3.9.16",
+    "nodemailer": "^9.0.10"
+  },
+  "peerDependencies": {
+    "@duckpage/famulus": ">=0.1.0"
+  },
+  "devDependencies": {
+    "@duckpage/famulus": "^0.1.0",
+    "@types/node": "^26.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "typescript": "^7.0.2"
+  }
+}
