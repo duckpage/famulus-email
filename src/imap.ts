@@ -478,22 +478,6 @@ export class ImapModule extends BaseModule {
       const ref = `Email del ${formatEmailDate(email.date)} · ${senderEmail(email.fromAddr)} · ${email.subject}`;
       const task_id = await queue.enqueueTask(KIND_LLM, ref, email.uid, undefined, payload);
       logger.info(`Task ${task_id} accodato per [UID ${email.uid}]`);
-
-      // Azioni UI con trigger "email"
-      const actions = await queue.getActions('email', true);
-      for (const action of actions) {
-        const actPayload = JSON.stringify({
-          action_id: action.id,
-          event: {
-            email_uid: email.uid,
-            from: email.fromAddr,
-            subject: email.subject,
-            body: email.body.slice(0, 3000),
-            input_dir: inputDir,
-          },
-        });
-        await queue.enqueueTask('action', `Azione: ${action.name} · Email ${email.uid}`, email.uid, undefined, actPayload);
-      }
     }
 
     logger.info(`Done [UID ${email.uid}] — task in coda`);
