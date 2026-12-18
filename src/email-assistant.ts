@@ -95,10 +95,14 @@ ${language}
     if (this.approveReplies) {
       const owner = this.moduleCtx?.owner;
       if (!owner) throw new Error('mail.approve_replies needs the core\'s owner requests (the database module)');
-      const files = attachments.length ? `\n\nAttachments: ${attachments.map((a) => a.filename).join(', ')}` : '';
+      // In the agent's language: the owner reads it in the chat.
+      const it = /^(it\b|ital)/i.test(this.language);
+      const names = attachments.map((a) => a.filename).join(', ');
+      const files = attachments.length ? `\n\n${it ? 'Allegati' : 'Attachments'}: ${names}` : '';
       const detail = `${text.length > 4000 ? `${text.slice(0, 4000)}\n…` : text}${files}`;
+      const subject = email.subject || (it ? 'senza oggetto' : 'no subject');
       const decision = await owner.approve(run.id, {
-        key: 'reply', action: `Send the reply to ${email.fromAddr}: ${email.subject || 'no subject'}`, detail,
+        key: 'reply', action: it ? `Inviare la risposta a ${email.fromAddr}: ${subject}` : `Send the reply to ${email.fromAddr}: ${subject}`, detail,
       });
       if (!decision.approved) {
         const note = `reply not sent: ${decision.status === 'answered' ? 'rejected' : decision.status}${decision.note ? ` (${decision.note})` : ''}`;

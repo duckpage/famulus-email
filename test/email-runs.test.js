@@ -130,7 +130,7 @@ test('a failed run leaves the email failed, to be retried', async () => {
 
 test('with mail.approve_replies a reply waits for the owner: rejected is not sent, approved is', async () => {
   const approving = new EmailAssistantModule();
-  await approving.setup({ ai: {}, extra: { mail: { host: 'imap.example.com', approve_replies: true } } },
+  await approving.setup({ ai: { language: 'italiano' }, extra: { mail: { host: 'imap.example.com', approve_replies: true } } },
     { runs, owner: runs.owner, modules: new Map([['imap', { store }], ['mailer', mailer]]) });
   const before = sent.length;
   const asked = () => new Promise((resolve) => events.once('run.request', ({ request }) => resolve(request)));
@@ -141,7 +141,7 @@ test('with mail.approve_replies a reply waits for the owner: rejected is not sen
   await approving.onEmail(ctx);
   const first = await request;
   assert.equal(first.kind, 'approval');
-  assert.match(first.questions[0].question, /^Send the reply to Mario Rossi <mario@client\.it>: Order 5$/);
+  assert.match(first.questions[0].question, /^Inviare la risposta a Mario Rossi <mario@client\.it>: Order 5$/);
   assert.match(first.questions[0].detail, /^Reply for email-/);
   await runs.owner.answer(first.id, [{ id: 'decision', values: ['reject'], text: 'too vague' }]);
   for (let i = 0; i < 100 && (await store.getStatus(5)) !== EmailStatus.SKIPPED; i++) await new Promise((r) => setTimeout(r, 10));
