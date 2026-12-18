@@ -28,7 +28,7 @@ Each email becomes a [run](https://github.com/duckpage/famulus/blob/main/docs/mo
    the owner's behalf; `RISPOSTA.md` is the run's answer, so the workspace's `history.md` and the conversation's
    summary record the reply itself;
 4. when the run is done, the reply leaves in the same thread: `RISPOSTA.md` of the email's folder (or the agent's
-   answer) and the files in `output/`, once approved by the owner when `mail.approve_replies` is on. This happens
+   answer) and the files in `output/`, as HTML made from its Markdown with a plain-text version, once approved by the owner when `mail.approve_replies` is on. This happens
    also when the run finishes after a restart. A run that fails marks the email failed, and it is retried at a later
    poll (up to 5 times).
 

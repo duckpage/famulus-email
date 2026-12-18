@@ -2,6 +2,7 @@
 import * as nodemailer from 'nodemailer';
 import { BaseModule, logger } from '@duckpage/famulus';
 import { parseMailConfig } from './config';
+import { markdownToHtml, markdownToText } from './markdown';
 
 export interface ReplyAttachment {
   filename: string;
@@ -52,7 +53,9 @@ export class MailerModule extends BaseModule {
       from: this._fromAddr,
       to: originalEmail.fromAddr,
       subject,
-      text,
+      // The agent writes Markdown: HTML for the reader, plain text without the marks for the rest.
+      text: markdownToText(text),
+      html: markdownToHtml(text),
       inReplyTo: originalEmail.messageId || undefined,
       // The whole thread, so the sender's next reply still points at its start.
       references: [...(originalEmail.references || []), originalEmail.messageId || ''].filter(Boolean),
